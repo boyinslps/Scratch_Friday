@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台南一日之旅｜Scratch 程式大挑戰 🎯</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Cute Rounded Style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-cute {
+      font-family: 'Fredoka One', 'Noto Sans TC', sans-serif;
+    }
+    
+    /* Scratch style blocks colors */
+    .scratch-hat { background-color: #FFBF00; color: #FFF; border-radius: 8px; }
+    .scratch-motion { background-color: #4C97FF; color: #FFF; border-radius: 8px; }
+    .scratch-looks { background-color: #9966FF; color: #FFF; border-radius: 8px; }
+    
+    /* Selected card highlighting for tap-to-select */
+    .selected-card {
+      outline: 4px solid #8B5CF6;
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+      transform: scale(1.02);
+    }
+
+    /* Scratch header block design */
+    .scratch-hat-header {
+      position: relative;
+      padding: 12px 16px;
+      color: white;
+      font-weight: bold;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+    .scratch-hat-bump {
+      position: absolute;
+      top: -6px;
+      left: 24px;
+      width: 40px;
+      height: 8px;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+
+    /* Shake animation for error */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+    /* Bounce animation for success */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .bounce {
+      animation: bounce 0.5s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-amber-50 text-slate-800 min-h-screen pb-20">
+
+  <!-- 頂部大橫幅 -->
+  <header class="bg-gradient-to-r from-amber-400 to-orange-500 text-white py-6 px-4 text-center shadow-lg rounded-b-[2rem]">
+    <div class="max-w-4xl mx-auto">
+      <span class="bg-white/30 text-white font-bold px-4 py-1.5 rounded-full text-sm tracking-wider font-cute">互動式數位學習單</span>
+      <h1 class="text-3xl md:text-4xl font-extrabold mt-2 drop-shadow-md font-cute">台南一日之旅 🗺️</h1>
+      <p class="text-base md:text-lg font-medium mt-1 opacity-95">Scratch 角色分工與事件流程圖大挑戰！</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 mt-6 space-y-8">
+
+    <!-- 暖身探索：認識三大觸發開關 -->
+    <div class="bg-white p-5 rounded-3xl shadow-md border-4 border-yellow-400">
+      <h2 class="text-xl md:text-2xl font-extrabold text-amber-600 flex items-center gap-2">
+        <span>💡</span> 暖身探索：認識神奇的「觸發器開關」！
+      </h2>
+      <p class="text-base text-slate-600 mt-2 leading-relaxed">
+        「觸發器」就像是程式的秘密開關。有了它，角色才知道什麼時候該動起來喔！快來動手點點看下面的秘密開關，觀察右邊舞台的變化：
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mt-4">
+        
+        <!-- 左側：三大開關介紹與操作按鈕 -->
+        <div class="md:col-span-7 space-y-4 flex flex-col justify-between">
+          
+          <!-- 觸發 1 -->
+          <div class="p-3 bg-amber-50 rounded-2xl border border-amber-200 flex items-start gap-3">
+            <div class="scratch-hat p-1.5 font-bold text-xs flex-shrink-0">🚩 當 🚩 被點擊</div>
+            <div>
+              <p class="font-bold text-amber-800 text-sm md:text-base">📢 起跑槍聲！</p>
+              <p class="text-xs md:text-sm text-slate-600">按下綠旗後，程式開跑！會幫我們切換到最初的主地圖背景。</p>
+              <button onclick="triggerGreenFlag()" class="mt-2 bg-emerald-500 hover:bg-emerald-600 active:scale-95 transition-all text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-1">
+                <span>🚩</span> 按下綠旗，看背景重置！
+              </button>
+            </div>
+          </div>
+
+          <!-- 觸發 2 -->
+          <div class="p-3 bg-purple-50 rounded-2xl border border-purple-200 flex items-start gap-3">
+            <div class="scratch-hat p-1.5 font-bold text-xs flex-shrink-0">👆 當角色被點擊</div>
+            <div>
+              <p class="font-bold text-purple-800 text-sm md:text-base">💡 手動開關！</p>
+              <p class="text-xs md:text-sm text-slate-600">你手指去點一下地圖縮圖，它才觸發工作，切換到景點。（點擊右側的 🏯 試試！）</p>
+            </div>
+          </div>
+
+          <!-- 觸發 3 -->
+          <div class="p-3 bg-blue-50 rounded-2xl border border-blue-200 flex items-start gap-3">
+            <div class="scratch-hat p-1.5 font-bold text-xs flex-shrink-0">🖼️ 當背景換成...</div>
+            <div>
+              <p class="font-bold text-blue-800 text-sm md:text-base">🏫 廣播通知！</p>
+              <p class="text-xs md:text-sm text-slate-600">只要背景順利更換，其它角色偵測到背景廣播，就會自動就定位、說出台詞！</p>
+              <button onclick="triggerBackdropDemo()" class="mt-2 bg-blue-500 hover:bg-blue-600 active:scale-95 transition-all text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-1">
+                <span>🖼️</span> 切換背景，看角色自動偵測！
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 右側：動態展示小舞台 -->
+        <div class="md:col-span-5 flex flex-col items-center">
+          <span class="text-xs font-bold text-slate-400 mb-1">🎮 模擬 Scratch 舞台區</span>
+          <div id="demo-stage" class="relative w-full h-52 bg-orange-100 rounded-2xl border-4 border-slate-300 overflow-hidden shadow-inner flex items-center justify-center transition-all duration-500">
+            
+            <!-- 舞台背景名稱標示 -->
+            <div id="stage-bg-tag" class="absolute top-2 left-2 bg-slate-800/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wider">
+              背景：主畫面
+            </div>
+
+            <!-- 舞台右上角常駐的返回按鈕 -->
+            <button id="demo-back-btn" onclick="triggerBackdrop('home')" class="absolute top-2 right-2 bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-2 py-1 rounded shadow-md z-10 transition-all">
+              🔙 返回
+            </button>
+
+            <!-- 舞台角色 1：景點縮圖 -->
+            <div id="demo-thumbnail" onclick="clickDemoThumbnail()" class="absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer text-center group active:scale-90 transition-all">
+              <div class="w-14 h-14 bg-white border-2 border-orange-400 rounded-lg shadow-md flex items-center justify-center font-bold text-2xl group-hover:scale-105 transition-all">
+                🏯
+              </div>
+              <span class="bg-slate-800 text-white text-[9px] px-1.5 py-0.5 rounded mt-1 inline-block">安平古堡</span>
+            </div>
+
+            <!-- 舞台角色 2：導遊角色 -->
+            <div id="demo-guide" class="absolute bottom-2 left-2 flex items-center transition-all duration-500 transform translate-x-0 translate-y-0">
+              <!-- 導遊對話泡泡 -->
+              <div id="demo-bubble" class="absolute bottom-12 left-10 bg-white text-slate-800 text-xs font-bold p-2 rounded-xl shadow-md border-2 border-blue-400 whitespace-nowrap opacity-0 transition-opacity duration-300">
+                點擊景點 讓我來幫你介紹
+              </div>
+              <div class="text-4xl transition-transform duration-300" id="demo-guide-body">🧑‍🏫</div>
+            </div>
+
+          </div>
+
+          <!-- 即時事件廣播紀錄 -->
+          <div id="demo-event-log" class="w-full mt-2 bg-slate-900 text-amber-300 text-center text-[10px] py-1.5 px-2 rounded-xl font-mono font-bold transition-all opacity-0 min-h-[28px] flex items-center justify-center shadow-inner">
+            📢 偵測到事件：-
+          </div>
+
+          <p class="text-xs text-slate-400 mt-2 text-center">💡 點點看舞台中的 <b>[🏯 安平古堡]</b> 縮圖，看舞台如何聯動！</p>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ============================================= -->
+    <!-- 角色一：主角「導遊」 -->
+    <!-- ============================================= -->
+    <section id="sec-guide" class="bg-white p-6 rounded-3xl shadow-md border-4 border-blue-400 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2 flex-wrap gap-2">
+        <h2 class="text-2xl font-extrabold text-blue-600 flex items-center gap-2">
+          <span>🧑‍🏫</span> 角色一：主角「導遊」
+        </h2>
+        <div class="flex gap-2">
+          <span id="badge-guide-quiz" class="bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">配對：未完成 🔒</span>
+          <span id="badge-guide-flow" class="bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">流程：未完成 🔒</span>
+        </div>
+      </div>
+
+      <!-- 工作說明 -->
+      <div>
+        <h3 class="text-lg font-bold text-blue-800 flex items-center gap-1">📋 工作說明</h3>
+        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+          導遊需要幫忙處理「按綠旗回主畫面」以及「每次切換背景後自動就定位並說話」這兩大任務：
+        </p>
+        <ul class="list-disc list-inside text-slate-600 text-sm md:text-base space-y-2 pl-1 mt-2 font-medium">
+          <li>
+            <strong>點擊綠旗切換背景</strong>：當 
+            <span class="text-amber-500 font-extrabold">🚩 綠旗被點擊</span> 
+            時，負責把 
+            <span class="text-purple-600 font-extrabold">背景換成 [主畫面]</span>。
+          </li>
+          <li>
+            <strong>背景切換時，定位並說話</strong>：一旦偵測到 
+            <span class="text-amber-500 font-extrabold">當背景換成 [主畫面]</span> 
+            ，導遊必須自動 
+            <span class="text-blue-500 font-extrabold">📍 就定位看前方</span>
+            ，然後 
+            <span class="text-purple-600 font-extrabold">說出歡迎對話</span>。
+          </li>
+        </ul>
+      </div>
+
+      <!-- 導遊觸發器選擇挑戰 -->
+      <div id="sec-guide-quiz" class="bg-blue-50/50 p-4 rounded-2xl border-2 border-blue-200 space-y-3">
+        <h3 class="text-lg font-bold text-blue-900 flex items-center gap-2">
+          <span>💡</span> 觸發機制配對挑戰：請勾選以下功能是用什麼觸發的？
+        </h3>
+        <p class="text-xs text-slate-500">
+          不同的動作是由不同的開關（觸發器）啟動的唷！請動動腦做出正確的配對：
+        </p>
+
+        <div class="space-y-3 mt-2 text-sm">
+          <!-- 題目 1 -->
+          <div class="p-3 bg-white rounded-xl border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-2 shadow-sm">
+            <span class="font-bold text-slate-700 flex items-center gap-1">🖼️ 功能一：背景換成 [主畫面]</span>
+            <div class="flex gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 p-2 rounded-lg border hover:bg-amber-50">
+                <input type="radio" name="trigger_bg_home" value="flag" class="w-4 h-4 text-amber-500">
+                <span class="font-bold text-amber-600 text-xs">當 🚩 被點擊</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 p-2 rounded-lg border hover:bg-blue-50">
+                <input type="radio" name="trigger_bg_home" value="backdrop" class="w-4 h-4 text-blue-500">
+                <span class="font-bold text-blue-600 text-xs">當背景換成 [主畫面]</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 題目 2 -->
+          <div class="p-3 bg-white rounded-xl border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-2 shadow-sm">
+            <span class="font-bold text-slate-700 flex items-center gap-1">📍 功能二：就定位看前方</span>
+            <div class="flex gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 p-2 rounded-lg border hover:bg-amber-50">
+                <input type="radio" name="trigger_setup" value="flag" class="w-4 h-4 text-amber-500">
+                <span class="font-bold text-amber-600 text-xs">當 🚩 被點擊</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 p-2 rounded-lg border hover:bg-blue-50">
+                <input type="radio" name="trigger_setup" value="backdrop" class="w-4 h-4 text-blue-500">
+                <span class="font-bold text-blue-600 text-xs">當背景換成 [主畫面]</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 題目 3 -->
+          <div class="p-3 bg-white rounded-xl border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-2 shadow-sm">
+            <span class="font-bold text-slate-700 flex items-center gap-1">🗣️ 功能三：導遊講話</span>
+            <div class="flex gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 p-2 rounded-lg border hover:bg-amber-50">
+                <input type="radio" name="trigger_talk" value="flag" class="w-4 h-4 text-amber-500">
+                <span class="font-bold text-amber-600 text-xs">當 🚩 被點擊</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 p-2 rounded-lg border hover:bg-blue-50">
+                <input type="radio" name="trigger_talk" value="backdrop" class="w-4 h-4 text-blue-500">
+                <span class="font-bold text-blue-600 text-xs">當背景換成 [主畫面]</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center pt-2 flex-wrap gap-2">
+          <p id="guide-quiz-feedback" class="text-xs font-bold text-slate-500">💡 提示：按綠旗後先切換背景，背景換完之後再定位和說話唷！</p>
+          <div class="flex gap-2">
+            <button onclick="resetGuideQuiz()" class="px-2.5 py-1 border border-slate-300 rounded-lg text-xs font-bold hover:bg-slate-100">重置配對</button>
+            <button onclick="checkGuideQuiz()" id="btn-check-guide-quiz" class="bg-blue-500 hover:bg-blue-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg shadow-md transition-all active:scale-95">
+              🎯 送出配對答案
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 流程圖挑戰 -->
+      <div>
+        <h3 class="text-lg font-bold text-blue-800 flex items-center gap-1">🔀 導遊流程圖挑戰</h3>
+        <p class="text-xs text-slate-400 mb-2">請拖曳最下方的候選積木，或點選積木後再點選虛線框放入，完成導遊的程式流程：</p>
+        
+        <div class="space-y-4 bg-slate-50 p-4 rounded-2xl">
+          <!-- 流程 A -->
+          <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+            <span class="text-xs font-bold text-amber-600 block mb-2">🎈 流程 A：當 🚩 被點擊時</span>
+            <div class="flex flex-col md:flex-row items-center gap-2 overflow-x-auto">
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div class="scratch-hat px-3 py-2 text-center font-bold text-sm whitespace-nowrap">
+                  當 🚩 被點擊
+                </div>
+                <span class="text-xl text-purple-400 font-extrabold rotate-90 md:rotate-0">➡️</span>
+              </div>
+              <!-- 空格 A1 -->
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div id="guide-slot-1" data-correct="bg-to-home" class="drop-slot w-56 md:w-64 h-14 md:h-16 border-2 border-dashed border-blue-300 bg-blue-50/30 rounded-xl flex items-center justify-center text-slate-400 font-bold text-xs text-center px-1 cursor-pointer hover:bg-blue-100/30 transition-all">
+                  &nbsp;
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 流程 B -->
+          <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+            <span class="text-xs font-bold text-blue-600 block mb-2">🎈 流程 B：當背景換成主畫面時</span>
+            <div class="flex flex-col md:flex-row items-center gap-2 overflow-x-auto">
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div class="scratch-hat px-3 py-2 text-center font-bold text-sm whitespace-nowrap">
+                  當背景換成 [主畫面]
+                </div>
+                <span class="text-xl text-purple-400 font-extrabold rotate-90 md:rotate-0">➡️</span>
+              </div>
+              <!-- 空格 B1 (定位且面朝合併) -->
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div id="guide-slot-2" data-correct="guide-setup" class="drop-slot w-56 md:w-64 h-14 md:h-16 border-2 border-dashed border-blue-300 bg-blue-50/30 rounded-xl flex items-center justify-center text-slate-400 font-bold text-xs text-center px-1 cursor-pointer hover:bg-blue-100/30 transition-all">
+                  &nbsp;
+                </div>
+                <span class="text-xl text-purple-400 font-extrabold rotate-90 md:rotate-0">➡️</span>
+              </div>
+              <!-- 空格 B2 (say-welcome) -->
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div id="guide-slot-3" data-correct="guide-say" class="drop-slot w-56 md:w-64 h-14 md:h-16 border-2 border-dashed border-blue-300 bg-blue-50/30 rounded-xl flex items-center justify-center text-slate-400 font-bold text-xs text-center px-1 cursor-pointer hover:bg-blue-100/30 transition-all">
+                  &nbsp;
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 候選方塊池 -->
+      <div>
+        <h3 class="text-lg font-bold text-blue-800 flex items-center gap-1">🧩 導遊候選方塊池</h3>
+        <p class="text-xs text-slate-400 mb-2">提示：點一下積木、再點一下上面的「虛線框」就能放入喔！(也可以用拖曳的)</p>
+        <div id="guide-cards-pool" class="flex flex-wrap gap-2 p-3 bg-blue-50/50 rounded-2xl border-2 border-dashed border-blue-200 justify-center">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 檢查按鈕與對照圖 -->
+      <div class="flex flex-col space-y-4 pt-2">
+        <div class="flex justify-between items-center">
+          <p id="guide-feedback" class="text-sm font-bold text-blue-500">💡 將正確流程排列好，點擊右方按鈕送出！</p>
+          <div class="flex gap-2">
+            <button onclick="resetGuideFlowOnly()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-bold hover:bg-slate-50">重置流程</button>
+            <button onclick="checkGuideFlow()" id="btn-check-guide" class="bg-blue-500 hover:bg-blue-600 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-md transition-all active:scale-95">
+              🔍 檢查導遊流程
+            </button>
+          </div>
+        </div>
+        
+        <!-- 參考圖預覽 -->
+        <div class="bg-slate-100 p-4 rounded-2xl border border-slate-200 text-center">
+          <span class="text-xs font-bold text-slate-500 block mb-2">📸 導遊程式對照圖 (導遊.png)：</span>
+          <img src="https://i.meee.com.tw/7Hx4Iit.png" alt="導遊.png" class="max-w-full h-auto rounded-lg mx-auto border shadow-sm" onerror="this.onerror=null; this.src='https://placehold.co/400x300/e2e8f0/475569?text=%E5%B0%8E%E9%81%8A.png'">
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================= -->
+    <!-- 角色二：景點縮圖 -->
+    <!-- ============================================= -->
+    <section id="sec-thumb" class="bg-white p-6 rounded-3xl shadow-md border-4 border-orange-400 space-y-5">
+      <div class="flex items-center justify-between border-b pb-2 flex-wrap gap-2">
+        <h2 class="text-2xl font-extrabold text-orange-600 flex items-center gap-2">
+          <span>🗺️</span> 角色二：景點縮圖 (安平古堡/奇美)
+        </h2>
+        <div class="flex gap-2">
+          <span id="badge-thumb-table" class="bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">表格：未完成 🔒</span>
+          <span id="badge-thumb-flow" class="bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">流程：未完成 🔒</span>
+        </div>
+      </div>
+
+      <!-- 工作說明 -->
+      <div>
+        <h3 class="text-lg font-bold text-orange-800 flex items-center gap-1">📋 工作說明</h3>
+        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+          縮圖與返回按鈕是一日遊地圖的核心功能元件：
+        </p>
+        <ul class="list-disc list-inside text-slate-600 text-sm md:text-base space-y-2 pl-1 mt-2 font-medium">
+          <li>
+            <strong>點擊切換背景</strong>：當 
+            <span class="text-amber-500 font-extrabold">👆 當角色被點擊</span> 
+            時，負責將 
+            <span class="text-purple-600 font-extrabold">背景換成 [奇美]</span>。
+          </li>
+          <li>
+            <strong>自訂顯示與隱藏</strong>：為了維持版面整潔，縮圖僅在主地圖顯示、進入景點後隱藏。而導遊與返回按鈕則需要一律常駐。
+          </li>
+        </ul>
+      </div>
+
+      <!-- 挑戰一：角色應該在哪個畫面出現 -->
+      <div id="sec-thumb-table" class="bg-amber-50/50 p-4 rounded-2xl border-2 border-orange-200 space-y-3">
+        <h3 class="text-lg font-bold text-orange-950 flex items-center gap-2">
+          <span>👁️</span> 挑戰一：角色應該在哪個畫面出現
+        </h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+           請動腦勾選各個角色在不同背景下應該是 <strong>顯示 (✔)</strong> 還是 <strong>隱藏 (✘)</strong>？
+        </p>
+
+        <!-- 互動勾選表格 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-center border-collapse bg-white rounded-xl overflow-hidden text-sm">
+            <thead>
+              <tr class="bg-orange-100 text-orange-900 font-bold">
+                <th class="p-2.5 text-left pl-3">角色名稱</th>
+                <th class="p-2.5">📍 主畫面</th>
+                <th class="p-2.5">🏯 安平古堡畫面</th>
+                <th class="p-2.5">🎨 奇美博物館畫面</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-orange-100">
+              <!-- 行 1: 安平縮圖 -->
+              <tr class="hover:bg-amber-50/30">
+                <td class="p-2.5 text-left font-bold text-orange-600 pl-3">🗺️ 安平縮圖</td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs">
+                    <input type="radio" name="anping_home" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="anping_home" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs">
+                    <input type="radio" name="anping_anping" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="anping_anping" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs">
+                    <input type="radio" name="anping_chimei" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="anping_chimei" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+              </tr>
+              <!-- 行 2: 奇美縮圖 -->
+              <tr class="hover:bg-amber-50/30">
+                <td class="p-2.5 text-left font-bold text-orange-600 pl-3">🗺️ 奇美縮圖</td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs">
+                    <input type="radio" name="chimei_home" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="chimei_home" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs">
+                    <input type="radio" name="chimei_anping" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="chimei_anping" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs">
+                    <input type="radio" name="chimei_chimei" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="chimei_chimei" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+              </tr>
+              <!-- 行 3: 導遊 -->
+              <tr class="hover:bg-amber-50/30">
+                <td class="p-2.5 text-left font-bold text-blue-600 pl-3">🧑‍🏫 導遊</td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs">
+                    <input type="radio" name="guide_home" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="guide_home" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs">
+                    <input type="radio" name="guide_anping" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="guide_anping" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs">
+                    <input type="radio" name="guide_chimei" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-slate-50 p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="guide_chimei" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+              </tr>
+              <!-- 行 4: 返回按鈕 -->
+              <tr class="hover:bg-amber-50/30">
+                <td class="p-2.5 text-left font-bold text-green-600 pl-3">🔙 返回按鈕</td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-white p-1 rounded-md border text-xs">
+                    <input type="radio" name="back_home" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-white p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="back_home" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-white p-1 rounded-md border text-xs">
+                    <input type="radio" name="back_anping" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-white p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="back_anping" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+                <td class="p-2.5">
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-white p-1 rounded-md border text-xs">
+                    <input type="radio" name="back_chimei" value="show" class="w-3.5 h-3.5 text-orange-500">
+                    <span class="text-blue-600 font-bold">顯示 ✔</span>
+                  </label>
+                  <label class="inline-flex items-center space-x-1 cursor-pointer bg-white p-1 rounded-md border text-xs ml-0.5">
+                    <input type="radio" name="back_chimei" value="hide" class="w-3.5 h-3.5 text-red-500">
+                    <span class="text-red-500 font-bold">隱藏 ✘</span>
+                  </label>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1 border-t border-orange-100 flex-wrap">
+          <p id="thumb-table-feedback" class="text-xs font-bold text-orange-700">💡 提示：地圖縮圖只會在主畫面中顯示；而導遊與返回按鈕在各畫面中都需要一律顯示喔！</p>
+          <div class="flex gap-2">
+            <button onclick="resetThumbTable()" class="px-2.5 py-1 border border-slate-300 rounded-lg text-xs font-bold hover:bg-slate-100">重置表格</button>
+            <button id="btn-check-thumb-table" onclick="checkTableAnswers()" class="bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs px-4 py-1.5 rounded-lg shadow-md transition-all active:scale-95">
+              🎯 送出對答案！
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 景點縮圖流程圖挑戰 (併行雙軌) -->
+      <div>
+        <h3 class="text-lg font-bold text-orange-800 flex items-center gap-1">🔀 景點縮圖流程圖挑戰</h3>
+        <p class="text-xs text-slate-400 mb-2">請完成縮圖的「多軌併行事件」：點擊時切換、背景變更時隱藏或顯示。</p>
+        
+        <div class="space-y-4 bg-slate-50 p-4 rounded-2xl">
+          <!-- 軌道 A -->
+          <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+            <span class="text-xs font-bold text-amber-600 block mb-2">🎈 軌道 A：點擊時切換景點</span>
+            <div class="flex flex-col md:flex-row items-center gap-2 overflow-x-auto">
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div class="scratch-hat px-3 py-2 text-center font-bold text-sm whitespace-nowrap">
+                  當角色被點擊
+                </div>
+                <span class="text-xl text-purple-400 font-extrabold rotate-90 md:rotate-0">➡️</span>
+              </div>
+              <!-- 空格 T1 -->
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div id="thumb-slot-1" data-correct="bg-to-anping" class="drop-slot w-56 md:w-64 h-14 md:h-16 border-2 border-dashed border-orange-300 bg-orange-50/30 rounded-xl flex items-center justify-center text-slate-400 font-bold text-xs text-center px-1 cursor-pointer hover:bg-orange-100/30 transition-all">
+                  &nbsp;
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 軌道 B -->
+          <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+            <span class="text-xs font-bold text-blue-600 block mb-2">🎈 軌道 B：更換背景時隱藏</span>
+            <div class="flex flex-col md:flex-row items-center gap-2 overflow-x-auto">
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div class="scratch-hat px-3 py-2 text-center font-bold text-sm whitespace-nowrap">
+                  當背景換成 [安平古堡]
+                </div>
+                <span class="text-xl text-purple-400 font-extrabold rotate-90 md:rotate-0">➡️</span>
+              </div>
+              <!-- 空格 T2 -->
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div id="thumb-slot-2" data-correct="thumb-hide" class="drop-slot w-56 md:w-64 h-14 md:h-16 border-2 border-dashed border-orange-300 bg-orange-50/30 rounded-xl flex items-center justify-center text-slate-400 font-bold text-xs text-center px-1 cursor-pointer hover:bg-orange-100/30 transition-all">
+                  &nbsp;
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 軌道 C -->
+          <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+            <span class="text-xs font-bold text-emerald-600 block mb-2">🎈 軌道 C：回主畫面時顯示</span>
+            <div class="flex flex-col md:flex-row items-center gap-2 overflow-x-auto">
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div class="scratch-hat px-3 py-2 text-center font-bold text-sm whitespace-nowrap">
+                  當背景換成 [主畫面]
+                </div>
+                <span class="text-xl text-purple-400 font-extrabold rotate-90 md:rotate-0">➡️</span>
+              </div>
+              <!-- 空格 T3 -->
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <div id="thumb-slot-3" data-correct="thumb-show" class="drop-slot w-56 md:w-64 h-14 md:h-16 border-2 border-dashed border-orange-300 bg-orange-50/30 rounded-xl flex items-center justify-center text-slate-400 font-bold text-xs text-center px-1 cursor-pointer hover:bg-orange-100/30 transition-all">
+                  &nbsp;
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 候選方塊池 -->
+      <div>
+        <h3 class="text-lg font-bold text-orange-800 flex items-center gap-1">🧩 縮圖候選方塊池</h3>
+        <p class="text-xs text-slate-400 mb-2">提示：點一下積木、再點一下上面的「虛線框」就能放入喔！(也可以用拖曳的)</p>
+        <div id="thumb-cards-pool" class="flex flex-wrap gap-2 p-3 bg-orange-50/50 rounded-2xl border-2 border-dashed border-orange-200 justify-center">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 檢查按鈕與對照圖 -->
+      <div class="flex flex-col space-y-4 pt-2">
+        <div class="flex justify-between items-center text-sm">
+          <p id="thumb-feedback" class="text-sm font-bold text-orange-500">💡 將正確流程排列好，點擊右方按鈕送出！</p>
+          <div class="flex gap-2">
+            <button onclick="resetThumbFlowOnly()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-bold hover:bg-slate-50">重置流程</button>
+            <button onclick="checkThumbFlow()" id="btn-check-thumb" class="bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-md transition-all active:scale-95">
+              🔍 檢查縮圖流程
+            </button>
+          </div>
+        </div>
+        
+        <!-- 參考圖預覽 -->
+        <div class="bg-slate-100 p-4 rounded-2xl border border-slate-200 text-center">
+          <span class="text-xs font-bold text-slate-500 block mb-2">📸 縮圖程式對照圖 (景點縮圖.png)：</span>
+          <img src="https://i.meee.com.tw/S7oIVML.png" alt="景點縮圖.png" class="max-w-full h-auto rounded-lg mx-auto border shadow-sm" onerror="this.onerror=null; this.src='https://placehold.co/400x300/e2e8f0/475569?text=%E6%99%AF%E9%BB%9E%E7%B8%AE%E5%9C%96.png'">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 角色三：返回按鈕 -->
+    <!-- ============================================= -->
+    <section id="sec-back" class="bg-white p-6 rounded-3xl shadow-md border-4 border-green-500 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2 flex-wrap gap-2">
+        <h2 class="text-2xl font-extrabold text-green-600 flex items-center gap-2">
+          <span>🔙</span> 角色三：返回按鈕
+        </h2>
+        <span id="badge-back" class="bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">流程：未完成 🔒</span>
+      </div>
+
+      <!-- 工作說明 -->
+      <div>
+        <h3 class="text-lg font-bold text-green-800 flex items-center gap-1">📋 工作說明</h3>
+        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+          返回按鈕是通往主地圖的傳送門。現在不論在什麼場景中，它都會常駐顯示：
+        </p>
+        <ul class="list-disc list-inside text-slate-600 text-sm md:text-base space-y-2 pl-1 mt-2 font-medium">
+          <li>
+            <strong>點擊返回主大廳</strong>：當 
+            <span class="text-amber-500 font-extrabold">👆 當角色被點擊</span> 
+            時，唯一的責任就是把 
+            <span class="text-purple-600 font-extrabold">背景換成 [主畫面]</span>。
+          </li>
+        </ul>
+      </div>
+
+      <!-- 流程圖 -->
+      <div>
+        <h3 class="text-lg font-bold text-green-800 flex items-center gap-1">🔀 返回按鈕流程圖挑戰</h3>
+        <p class="text-xs text-slate-400 mb-2">請完成按鈕被點擊後的指令鏈：</p>
+        
+        <div class="flex flex-col md:flex-row items-center justify-center gap-2 py-4 bg-slate-50 rounded-2xl px-2 overflow-x-auto">
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <div class="scratch-hat px-3 py-2 text-center font-bold text-sm whitespace-nowrap">
+              當角色被點擊
+            </div>
+            <span class="text-xl text-purple-400 font-extrabold rotate-90 md:rotate-0">➡️</span>
+          </div>
+
+          <!-- 空格 1 (背景換成 [主畫面]) -->
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <div id="back-slot-1" data-correct="bg-home" class="drop-slot w-56 md:w-64 h-14 md:h-16 border-2 border-dashed border-green-300 bg-green-50/30 rounded-xl flex items-center justify-center text-slate-400 font-bold text-xs text-center px-1 cursor-pointer hover:bg-green-100/30 transition-all">
+              &nbsp;
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 候選方塊池 -->
+      <div>
+        <h3 class="text-lg font-bold text-green-800 flex items-center gap-1">🧩 返回按鈕候選方塊池</h3>
+        <div id="back-cards-pool" class="flex flex-wrap gap-2 p-3 bg-green-50/50 rounded-2xl border-2 border-dashed border-green-200 justify-center">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 檢查按鈕與對照圖 -->
+      <div class="flex flex-col space-y-4 pt-2">
+        <div class="flex justify-between items-center">
+          <p id="back-feedback" class="text-sm font-bold text-green-500">💡 排列正確積木，讓我們能夠順利地返回大廳選單！</p>
+          <div class="flex gap-2">
+            <button onclick="resetSection('back')" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-bold hover:bg-slate-50">重置流程</button>
+            <button onclick="checkBackFlow()" id="btn-check-back" class="bg-green-500 hover:bg-green-600 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-md transition-all active:scale-95">
+              🔍 檢查返回鈕流程
+            </button>
+          </div>
+        </div>
+
+        <!-- 參考圖預覽 -->
+        <div class="bg-slate-100 p-4 rounded-2xl border border-slate-200 text-center">
+          <span class="text-xs font-bold text-slate-500 block mb-2">📸 返回按鈕對照圖 (按鈕 (2).png)：</span>
+          <img src="https://meee.com.tw/i1F34JO.png" alt="按鈕 (2).png" class="max-w-full h-auto rounded-lg mx-auto border shadow-sm" onerror="this.onerror=null; this.src='https://placehold.co/400x300/e2e8f0/475569?text=%E6%8C%89%E9%88%90%20(2).png'">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 第三關：場景偵測與導覽 -->
+    <!-- ============================================= -->
+    <section id="sec-key" class="bg-white rounded-3xl shadow-md border-4 border-purple-500 overflow-hidden">
+      <!-- Scratch Block Header -->
+      <div class="scratch-hat-header" style="background-color: #9966FF; box-shadow: 0 4px 0px #7A4DCC;">
+        <div class="scratch-hat-bump" style="background-color: #9966FF;"></div>
+        <span class="font-cute text-xl md:text-2xl flex items-center gap-2">
+          <span>🖼️</span> 當背景換成 [安平古堡] ── 第三關：場景偵測與導覽
+        </span>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- 功能說明 -->
+        <div class="bg-purple-50/50 p-4 rounded-2xl border border-purple-100">
+          <h3 class="text-base font-bold text-purple-800 flex items-center gap-1">📋 角色執行功能：</h3>
+          <p class="text-slate-600 text-sm md:text-base leading-relaxed mt-1">
+            當舞台偵測到 <span class="text-purple-600 font-extrabold font-bold">背景換成 [安平古堡]</span> 時，導遊要如何開始他的解說導航呢？請完成最基礎的開頭指令鏈，後續更多元生動的步驟再讓大家到 Scratch 中自由發揮唷！<br>
+            1. 偵測事件：<span class="text-amber-500 font-extrabold font-bold">當背景換成 [安平古堡]</span>。<br>
+            2. 口說開場：<span class="text-purple-600 font-extrabold font-bold">說出 [我們已經到達安平古堡囉！] 持續 2 秒</span>。<br>
+            3. 滑行動作：<span class="text-blue-500 font-extrabold font-bold">在 1 秒內滑行到 x:0 y:-50</span>
+          </p>
+        </div>
+
+        <!-- 拖曳排序挑戰 (橫式) -->
+        <div class="space-y-3">
+          <h3 class="text-lg font-bold text-slate-700">🧩 橫式拼圖：請由左至右完成景點偵測與自動導覽解說流程：</h3>
+          
+          <div class="flex flex-col md:flex-row items-center justify-center gap-3 py-6 bg-slate-50 rounded-2xl px-4 border border-slate-200 overflow-x-auto">
+            <!-- Slot 1 -->
+            <div id="key-slot-1" data-correct="bg-detect" data-placeholder="偵測事件 什麼時候要開始介紹?" class="drop-slot w-52 h-16 border-2 border-dashed border-purple-300 bg-purple-50/30 rounded-xl flex items-center justify-center text-slate-500 font-bold text-xs text-center px-2 cursor-pointer hover:bg-purple-100/30 transition-all">
+              偵測事件 什麼時候要開始介紹?
+            </div>
+            <span class="text-xl text-purple-300 font-extrabold rotate-90 md:rotate-0">➡️</span>
+            <!-- Slot 2 -->
+            <div id="key-slot-2" data-correct="say-go" data-placeholder="口說開場 哪個方塊負責說話?" class="drop-slot w-52 h-16 border-2 border-dashed border-purple-300 bg-purple-50/30 rounded-xl flex items-center justify-center text-slate-500 font-bold text-xs text-center px-2 cursor-pointer hover:bg-purple-100/30 transition-all">
+              口說開場 哪個方塊負責說話?
+            </div>
+            <span class="text-xl text-purple-300 font-extrabold rotate-90 md:rotate-0">➡️</span>
+            <!-- Slot 3 -->
+            <div id="key-slot-3" data-correct="guide-glide" data-placeholder="哪個方塊負責滑行" class="drop-slot w-52 h-16 border-2 border-dashed border-purple-300 bg-purple-50/30 rounded-xl flex items-center justify-center text-slate-500 font-bold text-xs text-center px-2 cursor-pointer hover:bg-purple-100/30 transition-all">
+              哪個方塊負責滑行
+            </div>
+          </div>
+        </div>
+
+        <!-- 候選池 -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-400 mb-2">📦 解說方塊候選池：</h4>
+          <div id="key-pool" class="flex flex-wrap gap-2 p-3 bg-purple-50/30 rounded-2xl border-2 border-dashed border-purple-200 justify-center">
+            <!-- 由 JS 渲染 -->
+          </div>
+        </div>
+
+        <!-- 檢查與重置 -->
+        <div class="flex justify-between items-center pt-2">
+          <p id="key-feedback" class="text-xs md:text-sm font-bold text-purple-500">💡 結合場景偵測與說出指令，後續解說定位與滑行均可自由發揮擴充！</p>
+          <div class="flex gap-2">
+            <button onclick="resetSection('key')" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-bold hover:bg-slate-50">重置</button>
+            <button onclick="checkKeyFlow()" id="btn-check-key" class="bg-purple-500 hover:bg-purple-600 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-md transition-all active:scale-95">
+              🔍 檢查解說流程
+            </button>
+          </div>
+        </div>
+
+        <!-- 使用方塊對照圖 -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-center">
+          <span class="text-xs font-bold text-slate-500 block mb-2">📸 使用方塊對照：</span>
+          <img src="https://i.meee.com.tw/TLnqXI2.png" alt="TLnqXI2.png" class="max-w-full h-auto rounded-lg mx-auto border shadow-sm" onerror="this.onerror=null; this.src='https://placehold.co/400x300/e2e8f0/475569?text=TLnqXI2.png'">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 臺南景點搜尋 -->
+    <!-- ============================================= -->
+    <section class="bg-white p-6 rounded-3xl shadow-md border-4 border-teal-500 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h2 class="text-2xl font-extrabold text-teal-600 flex items-center gap-2">
+          <span>🗺️</span> 臺南景點搜尋
+        </h2>
+        <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+          需要搜尋大東門、安平古堡或其他熱門景點的介紹、地址與開放時間嗎？歡迎點選右側連結，前往台南旅遊網官方網站查詢景點資訊！
+        </p>
+      </div>
+      <a href="https://www.twtainan.net/zh-tw/attractions/" target="_blank" rel="noopener noreferrer" class="bg-teal-500 hover:bg-teal-600 text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md flex items-center gap-2 active:scale-95 transition-all flex-shrink-0 self-start md:self-center">
+        <span>🌐</span> 前往臺南旅遊網 ➜
+      </a>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 創意實踐：專屬大東門介紹台詞生成器 -->
+    <!-- ============================================= -->
+    <section class="bg-white p-6 rounded-3xl shadow-md border-4 border-emerald-500 space-y-6">
+      <div class="border-b pb-2">
+        <h2 class="text-2xl font-extrabold text-emerald-600 flex items-center gap-2">
+          <span>🎨</span> 創意實踐：我的景點導覽台詞生成器
+        </h2>
+        <p class="text-slate-500 text-xs md:text-sm">
+          每個人手上都有不同的景點資料簡報（如：下方 <b>8fw2GNN.png 大東門簡報資料</b>）。請依據你的簡報內容，在下方輸入框內填入對應的欄位，親手打造你的專屬 Scratch 口說解說台詞！後續設計與功能都讓同學們在 Scratch 自由發揮喔！
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        
+        <!-- 左側：輸入表單 -->
+        <div class="md:col-span-6 space-y-4 bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100">
+          <h3 class="font-bold text-emerald-800 text-sm">✍️ 請在下方填寫你拿到的專屬景點資料：</h3>
+          
+          <div class="space-y-3 text-xs md:text-sm">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">1. 景點名稱：這裡是.....</label>
+              <input type="text" id="ipt-name" placeholder="請輸入景點名稱 (例如：大東門)" oninput="generateScript()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">2. 景點類型：是一個.....景點</label>
+              <input type="text" id="ipt-desc" placeholder="請輸入景點類型 (例如：在地藝文)" oninput="generateScript()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">3. 地址：地址在.......</label>
+              <input type="text" id="ipt-addr" placeholder="請輸入地址 (例如：臺南市東區東門路一段243號)" oninput="generateScript()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">4. 開放營業時間：每天.....開放</label>
+              <input type="text" id="ipt-time" placeholder="請輸入營業時間 (Example: 24小時)" oninput="generateScript()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">5. 門票：門票.....</label>
+              <input type="text" id="ipt-ticket" placeholder="請輸入門票狀況 (例如：免門票)" oninput="generateScript()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">6. 我會推薦這裡是因為....</label>
+              <input type="text" id="ipt-food" placeholder="請輸入推薦的原因 (例如：這裡有滿滿的歷史故事與漂亮的巴洛克式裝飾喔！)" oninput="generateScript()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：生成的 Scratch 模擬積木外觀 -->
+        <div class="md:col-span-6 space-y-4">
+          <h3 class="font-bold text-slate-700 text-sm flex items-center gap-1">
+            <span>✨</span> 產出的說出積木鏈腳本（點擊右側複製單行）：
+          </h3>
+
+          <!-- 行複製提示文字 -->
+          <p id="inline-copy-tip" class="text-xs font-bold text-emerald-600 transition-all opacity-0 h-4">已成功複製此行對話！</p>
+
+          <div class="p-4 bg-slate-900 rounded-2xl text-white space-y-3 font-mono text-[11px] md:text-xs shadow-inner overflow-y-auto">
+            <div class="scratch-hat px-2.5 py-1.5 text-white font-bold inline-block mb-1">
+              當背景換成 <span id="out-bg-name-trigger">[專屬景點背景]</span>
+            </div>
+            <div class="pl-4 border-l-2 border-slate-700 space-y-3">
+              <!-- Line 1 -->
+              <div class="flex items-center justify-between bg-slate-800/50 p-2 rounded-lg border border-slate-700">
+                <span class="max-w-[70%] break-words">說出 <span id="out-go" class="text-rose-400 font-bold">[尚未輸入]</span> 持續 2 秒</span>
+                <button onclick="copySingleLine('out-go')" class="ml-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] px-2 py-1 rounded shadow-sm active:scale-95 flex-shrink-0">📋 複製這行</button>
+              </div>
+              <!-- Line BG -->
+              <div class="text-purple-400 py-1 font-bold">
+                在 1 秒內滑行到 x:0 y:-50 
+              </div>
+              <!-- Line 2 -->
+              <div class="flex items-center justify-between bg-slate-800/50 p-2 rounded-lg border border-slate-700">
+                <span class="max-w-[70%] break-words">說出 <span id="out-desc" class="text-rose-400 font-bold">[尚未輸入]</span> 持續 2 秒</span>
+                <button onclick="copySingleLine('out-desc')" class="ml-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] px-2 py-1 rounded shadow-sm active:scale-95 flex-shrink-0">📋 複製這行</button>
+              </div>
+              <!-- Line 3 -->
+              <div class="flex items-center justify-between bg-slate-800/50 p-2 rounded-lg border border-slate-700">
+                <span class="max-w-[70%] break-words">說出 <span id="out-addr" class="text-rose-400 font-bold">[尚未輸入]</span> 持續 2 秒</span>
+                <button onclick="copySingleLine('out-addr')" class="ml-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] px-2 py-1 rounded shadow-sm active:scale-95 flex-shrink-0">📋 複製這行</button>
+              </div>
+              <!-- Line 4 -->
+              <div class="flex items-center justify-between bg-slate-800/50 p-2 rounded-lg border border-slate-700">
+                <span class="max-w-[70%] break-words">說出 <span id="out-time" class="text-rose-400 font-bold">[尚未輸入]</span> 持續 2 秒</span>
+                <button onclick="copySingleLine('out-time')" class="ml-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] px-2 py-1 rounded shadow-sm active:scale-95 flex-shrink-0">📋 複製這行</button>
+              </div>
+              <!-- Line 5 -->
+              <div class="flex items-center justify-between bg-slate-800/50 p-2 rounded-lg border border-slate-700">
+                <span class="max-w-[70%] break-words">說出 <span id="out-ticket" class="text-rose-400 font-bold">[尚未輸入]</span> 持續 2 秒</span>
+                <button onclick="copySingleLine('out-ticket')" class="ml-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] px-2 py-1 rounded shadow-sm active:scale-95 flex-shrink-0">📋 複製這行</button>
+              </div>
+              <!-- Line 6 -->
+              <div class="flex items-center justify-between bg-slate-800/50 p-2 rounded-lg border border-slate-700">
+                <span class="max-w-[70%] break-words">說出 <span id="out-food" class="text-rose-400 font-bold">[尚未輸入]</span> 持續 2 秒</span>
+                <button onclick="copySingleLine('out-food')" class="ml-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] px-2 py-1 rounded shadow-sm active:scale-95 flex-shrink-0">📋 複製這行</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 簡報參考圖片 -->
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-500 block mb-1">📸 範例簡報對照圖 (8fw2GNN.png)：</span>
+            <img src="https://i.meee.com.tw/8fw2GNN.png" alt="8fw2GNN.png" class="w-full h-auto rounded-lg border shadow-sm" onerror="this.onerror=null; this.src='https://placehold.co/400x250/f1f5f9/475569?text=8fw2GNN.png'">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 課堂許可網站 -->
+    <!-- ============================================= -->
+    <section class="bg-gradient-to-r from-teal-500 to-emerald-600 text-white p-6 rounded-3xl shadow-lg border-4 border-teal-300 space-y-3 text-center">
+      <h2 class="text-xl font-extrabold flex items-center justify-center gap-2">
+        <span>🔑</span> 課堂許可網站 (完成課堂作業才可以使用)
+      </h2>
+      <p class="text-xs md:text-sm opacity-95 leading-relaxed">
+        恭喜完成今天的 Scratch 程式大挑戰！當你完成所有的練習，並獲得老師的確認許可後，就可以點選下方連結使用專屬的課堂許可網站囉！
+      </p>
+      <div class="pt-1">
+        <a href="https://gemini.google.com/share/6a07a7b33a9b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-teal-700 hover:bg-teal-50 active:scale-95 hover:scale-105 transition-all font-extrabold text-sm px-6 py-3 rounded-2xl shadow-md">
+          <span>🌐</span> 點我前往課堂許可網站
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 全關卡成功特效遮罩 -->
+  <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-white p-8 rounded-[2.5rem] shadow-2xl border-8 border-emerald-400 max-w-sm w-full mx-4 text-center transform scale-90 transition-all duration-300">
+      <div class="text-7xl mb-4 bounce">🏆</div>
+      <h3 class="text-2xl font-black text-slate-800">全部關卡通關成功！</h3>
+      <p class="text-slate-600 mt-2 font-medium">太厲害了！你已經徹底釐清了「綠旗開跑」、「景點與返回常駐顯示」、「智慧導航」的所有 Scratch 重大挑戰邏輯！快開啟 Scratch 發揮你的滿分創意吧！</p>
+      <button onclick="closeSuccessModal()" class="mt-6 w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg rounded-2xl shadow-md transition-all active:scale-95">
+        好棒！完成學習單 🌟
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // 玩家拖放拼圖狀態
+    let playerPlacements = {};
+    // 點選模式的選擇紀錄
+    let selectedClickCard = { id: null, category: null };
+
+    // 關卡通關標記
+    let isGuideQuizPassed = false;
+    let isGuideFlowPassed = false;
+    let isThumbTablePassed = false;
+    let isThumbFlowPassed = false;
+    let isBackFlowPassed = false;
+    let isSceneDetectFlowPassed = false;
+
+    // 關卡二：互動表格正確答案定義 (新版：縮圖「主畫面顯示，景點隱藏」；導遊、返回按鈕「一律顯示」)
+    const tableKeys = [
+      'anping_home', 'anping_anping', 'anping_chimei',
+      'chimei_home', 'chimei_anping', 'chimei_chimei',
+      'guide_home', 'guide_anping', 'guide_chimei',
+      'back_home', 'back_anping', 'back_chimei'
+    ];
+    
+    const tableCorrectAnswers = {
+      anping_home: 'show', anping_anping: 'hide', anping_chimei: 'hide',
+      chimei_home: 'show', chimei_anping: 'hide', chimei_chimei: 'hide',
+      guide_home: 'show', guide_anping: 'show', guide_chimei: 'show',
+      back_home: 'show', back_anping: 'show', back_chimei: 'show'
+    };
+
+    // 關卡方塊定義
+    const guideCards = [
+      { id: 'bg-to-home', text: '將背景換成 [主畫面]', type: 'looks' },
+      { id: 'guide-setup', text: '定位到 x:-160 y:-70 且 面朝 90 度', type: 'motion' },
+      { id: 'guide-say', text: '說出 [歡迎來到台南！...] 2 秒', type: 'looks' },
+      { id: 'distractor-move', text: '移動 10 點', type: 'motion' },
+      { id: 'distractor-hide', text: '隱藏', type: 'looks' }
+    ];
+
+    const thumbCards = [
+      { id: 'bg-to-anping', text: '將背景換成 [安平古堡]', type: 'looks' },
+      { id: 'thumb-hide', text: '隱藏', type: 'looks' },
+      { id: 'thumb-show', text: '顯示', type: 'looks' },
+      { id: 'distractor-talk', text: '說出 [你好！] 2 秒', type: 'looks' },
+      { id: 'distractor-xy', text: '定位到 x:0 y:0', type: 'motion' }
+    ];
+
+    const backCards = [
+      { id: 'bg-home', text: '將背景換成 [主畫面]', type: 'looks' },
+      { id: 'distractor-turn', text: '右轉 15 度', type: 'motion' },
+      { id: 'distractor-back-show', text: '顯示', type: 'looks' }
+    ];
+
+    const keyCards = [
+      { id: 'bg-detect', text: '當背景換成 [安平古堡]', type: 'hat' },
+      { id: 'guide-glide', text: '在 1 秒內滑行到 x:0 y:-50', type: 'motion' },
+      { id: 'say-go', text: '說出 [我們已經到達安平古堡囉！] 持續 2 秒', type: 'looks' },
+      { id: 'distract-say3', text: '說出 [再見] 持續 2 秒', type: 'looks' },
+      { id: 'distract-move', text: '移動 10 點', type: 'motion' }
+    ];
+
+    // =============================================
+    // 渲染卡片池
+    // =============================================
+    function renderPools() {
+      renderSinglePool('guide-cards-pool', guideCards, 'guide');
+      renderSinglePool('thumb-cards-pool', thumbCards, 'thumb');
+      renderSinglePool('back-cards-pool', backCards, 'back');
+      renderSinglePool('key-pool', keyCards, 'key');
+    }
+
+    function renderSinglePool(containerId, cardsArray, categoryPrefix) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+
+      cardsArray.forEach(card => {
+        const cardEl = document.createElement('div');
+        cardEl.id = `card-${categoryPrefix}-${card.id}`;
+        cardEl.setAttribute('draggable', 'true');
+        cardEl.className = `p-2.5 font-bold text-xs cursor-pointer select-none active:scale-95 transition-all shadow-sm rounded-lg flex items-center justify-center text-center w-40 md:w-44 h-12 `;
+        
+        if (card.type === 'looks') cardEl.classList.add('scratch-looks');
+        if (card.type === 'motion') cardEl.classList.add('scratch-motion');
+        if (card.type === 'hat') cardEl.classList.add('scratch-hat');
+        
+        cardEl.innerText = card.text;
+        
+        // 點擊事件 (手動點選放置模式)
+        cardEl.addEventListener('click', (e) => handleCardClick(e, categoryPrefix, card.id));
+        container.appendChild(cardEl);
+      });
+    }
+
+    // =============================================
+    // 點擊高亮與拖放控制
+    // =============================================
+    function handleCardClick(e, category, cardId) {
+      e.stopPropagation();
+      
+      if (selectedClickCard.id) {
+        const prevEl = document.getElementById(selectedClickCard.id);
+        if (prevEl) prevEl.classList.remove('selected-card');
+      }
+
+      const fullId = `card-${category}-${cardId}`;
+      if (selectedClickCard.id === fullId) {
+        selectedClickCard = { id: null, category: null };
+        return;
+      }
+
+      selectedClickCard = { id: fullId, category: category };
+      const currentEl = document.getElementById(fullId);
+      if (currentEl) {
+        currentEl.classList.add('selected-card');
+      }
+    }
+
+    // =============================================
+    // 拖放事件
+    // =============================================
+    function initDragAndDrop() {
+      const cards = document.querySelectorAll('[draggable="true"]');
+      const slots = document.querySelectorAll('.drop-slot');
+
+      cards.forEach(card => {
+        card.addEventListener('dragstart', handleDragStart);
+        card.addEventListener('dragend', handleDragEnd);
+      });
+
+      slots.forEach(slot => {
+        slot.addEventListener('dragover', handleDragOver);
+        slot.addEventListener('dragenter', handleDragEnter);
+        slot.addEventListener('dragleave', handleDragLeave);
+        slot.addEventListener('drop', handleDrop);
+        slot.addEventListener('click', (e) => handleSlotClick(e, slot));
+      });
+    }
+
+    let draggedCardId = null;
+
+    function handleDragStart(e) {
+      draggedCardId = e.target.id;
+      e.target.style.opacity = '0.5';
+    }
+
+    function handleDragEnd(e) {
+      e.target.style.opacity = '1';
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+    }
+
+    function handleDragEnter(e) {
+      e.preventDefault();
+      e.target.classList.add('bg-amber-100', 'border-solid');
+    }
+
+    function handleDragLeave(e) {
+      e.target.classList.remove('bg-amber-100', 'border-solid');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      const slot = e.target.closest('.drop-slot');
+      if (!slot) return;
+      slot.classList.remove('bg-amber-100', 'border-solid');
+      placeCardInSlot(slot, draggedCardId);
+    }
+
+    function handleSlotClick(e, slot) {
+      e.stopPropagation();
+      if (selectedClickCard.id) {
+        placeCardInSlot(slot, selectedClickCard.id);
+      } else {
+        const currentBlockId = slot.getAttribute('data-filled');
+        if (currentBlockId) {
+          const category = slot.id.split('-')[0];
+          removeBlockFromSlot(slot, category);
+        }
+      }
+    }
+
+    function placeCardInSlot(slot, fullCardId) {
+      const parts = fullCardId.split('-');
+      const category = parts[1];
+      const cardRealId = parts.slice(2).join('-');
+
+      if (slot.id.split('-')[0] !== category) {
+        showLocalFeedback(category, '⚠️ 不能將別人的積木放到這關喔！', 'text-red-500');
+        return;
+      }
+
+      let pool = [];
+      let poolId = '';
+      if (category === 'guide') { pool = guideCards; poolId = 'guide-cards-pool'; }
+      else if (category === 'thumb') { pool = thumbCards; poolId = 'thumb-cards-pool'; }
+      else if (category === 'back') { pool = backCards; poolId = 'back-cards-pool'; }
+      else if (category === 'key') { pool = keyCards; poolId = 'key-pool'; }
+
+      const cardData = pool.find(c => c.id === cardRealId);
+
+      if (cardData) {
+        const currentInSlot = slot.getAttribute('data-filled');
+        if (currentInSlot) {
+          const oldCard = pool.find(c => c.id === currentInSlot);
+          putCardBackToPool(oldCard, category, poolId);
+        }
+
+        slot.innerHTML = `<span class="font-extrabold text-xs text-white">${cardData.text}</span>`;
+        const isKey = slot.id.startsWith('key-');
+        const widthClass = isKey ? 'w-52 h-16' : 'w-56 md:w-64 h-14 md:h-16';
+        slot.className = `drop-slot ${widthClass} rounded-xl flex items-center justify-center text-center px-2 cursor-pointer shadow-md transition-all bounce `;
+        
+        if (cardData.type === 'looks') slot.classList.add('scratch-looks');
+        if (cardData.type === 'motion') slot.classList.add('scratch-motion');
+        if (cardData.type === 'hat') slot.classList.add('scratch-hat');
+        
+        slot.setAttribute('data-filled', cardRealId);
+        playerPlacements[slot.id] = cardRealId;
+
+        const elementInPool = document.getElementById(fullCardId);
+        if (elementInPool) elementInPool.classList.add('hidden');
+      }
+
+      selectedClickCard = { id: null, category: null };
+    }
+
+    function removeBlockFromSlot(slot, category) {
+      const blockId = slot.getAttribute('data-filled');
+      if (!blockId) return;
+
+      let themeColor = 'border-orange-300 bg-orange-50/30 hover:bg-orange-100/30';
+      if (category === 'guide') themeColor = 'border-blue-300 bg-blue-50/30 hover:bg-blue-100/30';
+      if (category === 'back') themeColor = 'border-green-300 bg-green-50/30 hover:bg-green-100/30';
+      if (category === 'key') themeColor = 'border-purple-300 bg-purple-50/30 hover:bg-purple-100/30';
+
+      const placeholder = slot.getAttribute('data-placeholder') || '&nbsp;';
+      slot.innerHTML = placeholder;
+      const isKey = slot.id.startsWith('key-');
+      const widthClass = isKey ? 'w-52 h-16' : 'w-56 md:w-64 h-14 md:h-16';
+      slot.className = `drop-slot ${widthClass} border-2 border-dashed ${themeColor} rounded-xl flex items-center justify-center text-slate-500 font-bold text-xs text-center px-2 cursor-pointer transition-all`;
+      slot.removeAttribute('data-filled');
+      delete playerPlacements[slot.id];
+
+      const origCard = document.getElementById(`card-${category}-${blockId}`);
+      if (origCard) origCard.classList.remove('hidden');
+    }
+
+    function putCardBackToPool(card, category, poolId) {
+      const origCard = document.getElementById(`card-${category}-${card.id}`);
+      if (origCard) origCard.classList.remove('hidden');
+    }
+
+    function showLocalFeedback(category, text, className) {
+      const feedbackEl = document.getElementById(`${category}-feedback`);
+      if (!feedbackEl) return;
+      feedbackEl.className = `text-xs md:text-sm font-bold ${className}`;
+      feedbackEl.innerText = text;
+
+      const sec = document.getElementById(`sec-${category}`);
+      if (className.includes('red') || className.includes('amber')) {
+        if (sec) {
+          sec.classList.remove('shake');
+          void sec.offsetWidth; // trigger reflow
+          sec.classList.add('shake');
+        }
+      } else {
+        if (sec) {
+          sec.classList.remove('bounce');
+          void sec.offsetWidth; // trigger reflow
+          sec.classList.add('bounce');
+        }
+      }
+    }
+
+    // =============================================
+    // 模擬舞台動態邏輯
+    // =============================================
+    function triggerGreenFlag() {
+      triggerBackdrop('home');
+      logEvent('🚩 綠旗被點擊！背景重置為 [主畫面]');
+    }
+
+    function triggerBackdropDemo() {
+      triggerBackdrop('anping');
+      logEvent('🖼️ 背景更換事件觸發！切換至 [安平古堡]');
+    }
+
+    function clickDemoThumbnail() {
+      logEvent('👆 點擊 [安平古堡] 縮圖！');
+      triggerBackdrop('anping');
+    }
+
+    function logEvent(msg) {
+      const log = document.getElementById('demo-event-log');
+      log.innerText = msg;
+      log.style.opacity = '1';
+      log.classList.remove('text-amber-300');
+      log.classList.add('text-emerald-400');
+      setTimeout(() => {
+        log.classList.remove('text-emerald-400');
+        log.classList.add('text-amber-300');
+      }, 1000);
+    }
+
+    function triggerBackdrop(bg) {
+      const stage = document.getElementById('demo-stage');
+      const bgTag = document.getElementById('stage-bg-tag');
+      const guide = document.getElementById('demo-guide');
+      const bubble = document.getElementById('demo-bubble');
+      
+      if (bg === 'home') {
+        stage.style.backgroundColor = '#ffedd5'; // orange-100
+        bgTag.innerText = '背景：主畫面 🗺️';
+        guide.style.transform = 'translate(0px, 0px)';
+        bubble.innerText = '歡迎來到台南！點擊景點縮圖，讓我來幫你介紹！';
+        bubble.style.opacity = '1';
+      } else if (bg === 'anping') {
+        stage.style.backgroundColor = '#fee2e2'; // red-100
+        bgTag.innerText = '背景：安平古堡 🏯';
+        guide.style.transform = 'translate(100px, -20px)';
+        bubble.innerText = '這就是安平古堡，一個有名的歷史古蹟、在地藝文景點！';
+        bubble.style.opacity = '1';
+      }
+    }
+
+    // =============================================
+    // 各關卡驗證與重置
+    // =============================================
+    function checkGuideQuiz() {
+      const bgHome = document.querySelector('input[name="trigger_bg_home"]:checked')?.value;
+      const setup = document.querySelector('input[name="trigger_setup"]:checked')?.value;
+      const talk = document.querySelector('input[name="trigger_talk"]:checked')?.value;
+
+      if (!bgHome || !setup || !talk) {
+        showLocalFeedback('guide-quiz', '⚠️ 請先完成所有配對選項！', 'text-red-500');
+        return;
+      }
+
+      if (bgHome === 'flag' && setup === 'backdrop' && talk === 'backdrop') {
+        isGuideQuizPassed = true;
+        document.getElementById('badge-guide-quiz').innerText = '配對：已完成 🔓';
+        document.getElementById('badge-guide-quiz').className = 'bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full';
+        showLocalFeedback('guide-quiz', '🎉 恭喜！配對完全正確！綠旗更換背景，背景更換聯動觸發定位與說話！', 'text-emerald-600');
+        checkOverallStatus();
+      } else {
+        showLocalFeedback('guide-quiz', '❌ 答案不對喔！想一想，綠旗是總開關，而定位與講話是背景換了之後的聯動行為。', 'text-amber-600');
+      }
+    }
+
+    function resetGuideQuiz() {
+      document.querySelectorAll('input[name="trigger_bg_home"]').forEach(r => r.checked = false);
+      document.querySelectorAll('input[name="trigger_setup"]').forEach(r => r.checked = false);
+      document.querySelectorAll('input[name="trigger_talk"]').forEach(r => r.checked = false);
+      isGuideQuizPassed = false;
+      document.getElementById('badge-guide-quiz').innerText = '配對：未完成 🔒';
+      document.getElementById('badge-guide-quiz').className = 'bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1 rounded-full';
+      showLocalFeedback('guide-quiz', '💡 提示：按綠旗後先切換背景，背景換完之後再定位和說話唷！', 'text-slate-500');
+    }
+
+    function checkGuideFlow() {
+      const slot1 = playerPlacements['guide-slot-1'];
+      const slot2 = playerPlacements['guide-slot-2'];
+      const slot3 = playerPlacements['guide-slot-3'];
+
+      if (slot1 === 'bg-to-home' && slot2 === 'guide-setup' && slot3 === 'guide-say') {
+        isGuideFlowPassed = true;
+        document.getElementById('badge-guide-flow').innerText = '流程：已完成 🔓';
+        document.getElementById('badge-guide-flow').className = 'bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full';
+        showLocalFeedback('guide', '🎉 完美！導遊的初始化流程完全正確！你對「事件觸發」非常熟悉！', 'text-emerald-600');
+        checkOverallStatus();
+      } else {
+        showLocalFeedback('guide', '❌ 流程排列有誤喔！對照參考圖，流程 A 是在綠旗後更換背景，流程 B 是背景切換後定位並說話。', 'text-amber-600');
+      }
+    }
+
+    function checkTableAnswers() {
+      let allCorrect = true;
+      tableKeys.forEach(key => {
+        const checked = document.querySelector(`input[name="${key}"]:checked`)?.value;
+        if (checked !== tableCorrectAnswers[key]) {
+          allCorrect = false;
+        }
+      });
+
+      if (allCorrect) {
+        isThumbTablePassed = true;
+        document.getElementById('badge-thumb-table').innerText = '表格：已完成 🔓';
+        document.getElementById('badge-thumb-table').className = 'bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full';
+        showLocalFeedback('thumb-table', '🎉 完全正確！地圖縮圖只會在主畫面中顯示；而導遊與返回按鈕在各畫面中都需要一律顯示喔！', 'text-emerald-600');
+        checkOverallStatus();
+      } else {
+        showLocalFeedback('thumb-table', '❌ 答案不太對喔！請再想想看：縮圖在主地圖是「顯示」，到了特定景點後要「隱藏」；而導遊與返回鈕要「一律顯示」喔！', 'text-amber-600');
+      }
+    }
+
+    function resetThumbTable() {
+      tableKeys.forEach(key => {
+        document.querySelectorAll(`input[name="${key}"]`).forEach(r => r.checked = false);
+      });
+      isThumbTablePassed = false;
+      document.getElementById('badge-thumb-table').innerText = '表格：未完成 🔒';
+      document.getElementById('badge-thumb-table').className = 'bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1 rounded-full';
+      showLocalFeedback('thumb-table', '💡 提示：地圖縮圖只會在主畫面中顯示；而導遊與返回按鈕在各畫面中都需要一律顯示喔！', 'text-orange-700');
+    }
+
+    function checkThumbFlow() {
+      const slot1 = playerPlacements['thumb-slot-1'];
+      const slot2 = playerPlacements['thumb-slot-2'];
+      const slot3 = playerPlacements['thumb-slot-3'];
+
+      if (slot1 === 'bg-to-anping' && slot2 === 'thumb-hide' && slot3 === 'thumb-show') {
+        isThumbFlowPassed = true;
+        document.getElementById('badge-thumb-flow').innerText = '流程：已完成 🔓';
+        document.getElementById('badge-thumb-flow').className = 'bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full';
+        showLocalFeedback('thumb', '🎉 太棒了！縮圖的多軌併行事件排列正確！', 'text-emerald-600');
+        checkOverallStatus();
+      } else {
+        showLocalFeedback('thumb', '❌ 排列錯誤喔！軌道 A 為點擊時切換背景，軌道 B 與 C 則是對應背景切換時的隱藏或顯示操作。', 'text-amber-600');
+      }
+    }
+
+    function checkBackFlow() {
+      const slot1 = playerPlacements['back-slot-1'];
+      if (slot1 === 'bg-home') {
+        isBackFlowPassed = true;
+        document.getElementById('badge-back').innerText = '流程：已完成 🔓';
+        document.getElementById('badge-back').className = 'bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full';
+        showLocalFeedback('back', '🎉 完全正確！返回按鈕點擊後切換背景至 [主畫面] 即可完成返回重置！', 'text-emerald-600');
+        checkOverallStatus();
+      } else {
+        showLocalFeedback('back', '❌ 積木不對喔，再試一次！返回按鈕點擊後的唯一任務是切換到 [主畫面] 唷！', 'text-amber-600');
+      }
+    }
+
+    function checkKeyFlow() {
+      const slot1 = playerPlacements['key-slot-1'];
+      const slot2 = playerPlacements['key-slot-2'];
+      const slot3 = playerPlacements['key-slot-3'];
+
+      if (slot1 === 'bg-detect' && slot2 === 'say-go' && slot3 === 'guide-glide') {
+        isSceneDetectFlowPassed = true;
+        showLocalFeedback('key', '🎉 超完美！解說流程核心已完成！成功結合背景偵測、開場語與滑行移動！', 'text-emerald-600');
+        checkOverallStatus();
+      } else {
+        showLocalFeedback('key', '❌ 解說流程順序不對喔！請再看一次說明：1. 偵測事件、2. 口說開場、3. 滑行動作。', 'text-amber-600');
+      }
+    }
+
+    function resetSection(category) {
+      const slots = document.querySelectorAll(`.drop-slot[id^="${category}"]`);
+      slots.forEach(slot => {
+        removeBlockFromSlot(slot, category);
+      });
+      if (category === 'guide') {
+        isGuideFlowPassed = false;
+        document.getElementById('badge-guide-flow').innerText = '流程：未完成 🔒';
+        document.getElementById('badge-guide-flow').className = 'bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1 rounded-full';
+        showLocalFeedback('guide', '💡 將正確流程排列好，點擊右方按鈕送出！', 'text-blue-500');
+      }
+      if (category === 'thumb') {
+        isThumbFlowPassed = false;
+        document.getElementById('badge-thumb-flow').innerText = '流程：未完成 🔒';
+        document.getElementById('badge-thumb-flow').className = 'bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1 rounded-full';
+        showLocalFeedback('thumb', '💡 將正確流程排列好，點擊右方按鈕送出！', 'text-orange-500');
+      }
+      if (category === 'back') {
+        isBackFlowPassed = false;
+        document.getElementById('badge-back').innerText = '流程：未完成 🔒';
+        document.getElementById('badge-back').className = 'bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1 rounded-full';
+        showLocalFeedback('back', '💡 排列正確積木，讓我們能夠順利地返回大廳選單！', 'text-green-500');
+      }
+      if (category === 'key') {
+        isSceneDetectFlowPassed = false;
+        showLocalFeedback('key', '💡 結合場景偵測與說出指令，後續解說定位與滑行均可自由發揮擴充！', 'text-purple-500');
+      }
+    }
+
+    function resetGuideFlowOnly() { resetSection('guide'); }
+    function resetThumbFlowOnly() { resetSection('thumb'); }
+
+    function generateScript() {
+      const name = document.getElementById('ipt-name').value || '大東門';
+      const desc = document.getElementById('ipt-desc').value || '在地藝文';
+      const addr = document.getElementById('ipt-addr').value || '臺南市東區東門路一段243號';
+      const time = document.getElementById('ipt-time').value || '24小時';
+      const ticket = document.getElementById('ipt-ticket').value || '免門票';
+      const food = document.getElementById('ipt-food').value || '這裡有滿滿的歷史故事與漂亮的巴洛克式裝飾喔！';
+
+      document.getElementById('out-bg-name-trigger').innerText = `[${name}]`;
+      document.getElementById('out-go').innerText = `[我們已經到達${name}囉！]`;
+      document.getElementById('out-desc').innerText = `[這就是${name}，是一個${desc}景點。]`;
+      document.getElementById('out-addr').innerText = `[地址在${addr}]`;
+      document.getElementById('out-time').innerText = `[每天的營業時間是：${time}]`;
+      document.getElementById('out-ticket').innerText = `[這裡的門票狀況是：${ticket}]`;
+      document.getElementById('out-food').innerText = `[${food}]`;
+    }
+
+    function copySingleLine(elemId) {
+      const textSpan = document.getElementById(elemId);
+      if (!textSpan) return;
+      
+      // 僅取得中括號內的純台詞文字並將其過濾，忽略外圍指令
+      let text = textSpan.innerText.replace(/[\[\]]/g, '').trim();
+      
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const tip = document.getElementById('inline-copy-tip');
+      tip.innerText = `已成功複製台詞："${text}"`;
+      tip.style.opacity = '1';
+      setTimeout(() => {
+        tip.style.opacity = '0';
+      }, 2000);
+    }
+
+    function checkOverallStatus() {
+      if (isGuideQuizPassed && isGuideFlowPassed && isThumbTablePassed && isThumbFlowPassed && isBackFlowPassed && isSceneDetectFlowPassed) {
+        const modal = document.getElementById('success-modal');
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.querySelector('div').classList.remove('scale-90');
+        modal.querySelector('div').classList.add('scale-100');
+      }
+    }
+
+    function closeSuccessModal() {
+      const modal = document.getElementById('success-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.querySelector('div').classList.remove('scale-100');
+      modal.querySelector('div').classList.add('scale-90');
+    }
+
+    window.onload = function() {
+      renderPools();
+      initDragAndDrop();
+      triggerGreenFlag();
+    }
+  </script>
+</body>
+</html>
